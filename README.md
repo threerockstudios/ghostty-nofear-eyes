@@ -10,7 +10,7 @@ Animated cursor-tracking eye shaders for [Ghostty](https://ghostty.org/), inspir
 
 ## Demo
 
-[Ghostty + Vim live typing *The Litany Against Fear* (`nofear-twin.glsl`)](previews/demo.mov)
+https://github.com/user-attachments/assets/5920ce6f-176a-48cd-9ff9-7cb2000f6f25
 
 ## Visual Gallery
 
