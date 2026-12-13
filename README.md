@@ -14,33 +14,39 @@ Animated cursor-tracking eye shaders for [Ghostty](https://ghostty.org/), inspir
 
 ## Visual Gallery
 
-### 1. [`cowsay-eyes`](shaders/cowsay-eyes.glsl)
-Classic `eyes.cow` silhouette with teal irises. ([static png](previews/cowsay-eyes.png))
+### 1. [`cowsay-eyes`](shaders/cowsay-eyes.glsl) · [static png](previews/cowsay-eyes.png)
+
+> Classic `eyes.cow` silhouette with teal irises.
 
 ![cowsay-eyes](previews/cowsay-eyes.gif)
 
-### 2. [`cowsay-eyes-red`](shaders/cowsay-eyes-red.glsl)
-Classic `eyes.cow` silhouette with red irises. ([static png](previews/cowsay-eyes-red.png))
+### 2. [`cowsay-eyes-red`](shaders/cowsay-eyes-red.glsl) · [static png](previews/cowsay-eyes-red.png)
+
+> Classic `eyes.cow` silhouette with red irises.
 
 ![cowsay-eyes-red](previews/cowsay-eyes-red.gif)
 
-### 3. [`cowsay-eyes-nofear`](shaders/cowsay-eyes-nofear.glsl)
-Classic `eyes.cow` silhouette with red irises and obsidian-black NO FEAR brows. ([static png](previews/cowsay-eyes-nofear.png))
+### 3. [`cowsay-eyes-nofear`](shaders/cowsay-eyes-nofear.glsl) · [static png](previews/cowsay-eyes-nofear.png)
+
+> Classic `eyes.cow` silhouette with red irises and obsidian-black NO FEAR brows.
 
 ![cowsay-eyes-nofear](previews/cowsay-eyes-nofear.gif)
 
-### 4. [`nofear-twin`](shaders/nofear-twin.glsl)
-Symmetric V-angled 90s NO FEAR brush-ink eyes. ([static png](previews/nofear-twin.png))
+### 4. [`nofear-twin`](shaders/nofear-twin.glsl) · [static png](previews/nofear-twin.png)
+
+> Symmetric V-angled 90s NO FEAR brush-ink eyes.
 
 ![nofear-twin](previews/nofear-twin.gif)
 
-### 5. [`nofear-perspective`](shaders/nofear-perspective.glsl)
-3/4 perspective NO FEAR eyes with a sweeping horn-hook brow. ([static png](previews/nofear-perspective.png))
+### 5. [`nofear-perspective`](shaders/nofear-perspective.glsl) · [static png](previews/nofear-perspective.png)
+
+> 3/4 perspective NO FEAR eyes with a sweeping horn-hook brow.
 
 ![nofear-perspective](previews/nofear-perspective.gif)
 
-### 6. [`nofear-cocked`](shaders/nofear-cocked.glsl)
-Asymmetric cocked-eyebrow NO FEAR eyes. ([static png](previews/nofear-cocked.png))
+### 6. [`nofear-cocked`](shaders/nofear-cocked.glsl) · [static png](previews/nofear-cocked.png)
+
+> Asymmetric cocked-eyebrow NO FEAR eyes.
 
 ![nofear-cocked](previews/nofear-cocked.gif)
 
