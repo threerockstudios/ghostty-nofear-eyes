@@ -80,7 +80,7 @@ https://github.com/user-attachments/assets/adc85d77-8613-4732-ae28-1ccc3c94fae6
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="previews/mac-app-store-white.svg">
     <source media="(prefers-color-scheme: light)" srcset="previews/mac-app-store-black.svg">
-    <img src="previews/mac-app-store-black.svg" alt="Download on the Mac App Store" height="40">
+    <img src="previews/mac-app-store-black.svg" alt="Download on the Mac App Store" height="48">
   </picture>
 </a>
 
