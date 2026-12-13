@@ -12,6 +12,8 @@ Animated cursor-tracking eye shaders for [Ghostty](https://ghostty.org/), inspir
 
 https://github.com/user-attachments/assets/adc85d77-8613-4732-ae28-1ccc3c94fae6
 
+Try all 7 eyes live in your browser at [threerockstudios.com/nofear](https://www.threerockstudios.com/nofear).
+
 ## Contents
 
 - [Visual Gallery](#visual-gallery)
