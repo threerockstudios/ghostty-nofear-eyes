@@ -69,7 +69,7 @@ https://github.com/user-attachments/assets/adc85d77-8613-4732-ae28-1ccc3c94fae6
 
 ## Install
 
-### macOS App (NoFear)
+### macOS App
 
 Switch styles in one click and customize iris, brows, size, and opacity live — no config edits required.
 
