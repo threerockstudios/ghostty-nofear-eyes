@@ -15,7 +15,7 @@ https://github.com/user-attachments/assets/adc85d77-8613-4732-ae28-1ccc3c94fae6
 ## Contents
 
 - [Visual Gallery](#visual-gallery)
-- [Install](#install) · [macOS App](#macos-app) · [Manual](#manual)
+- [Quick Install](#quick-install) · [macOS App](#macos-app) · [Manual](#manual)
 - [Inspiration](#inspiration)
 - [Credits](#credits)
 
@@ -63,7 +63,7 @@ https://github.com/user-attachments/assets/adc85d77-8613-4732-ae28-1ccc3c94fae6
 
 ![nofear-cocked](previews/nofear-cocked.gif)
 
-## Install
+## Quick Install
 
 ### macOS App
 
@@ -82,7 +82,7 @@ Switch styles in one click and customize iris, brows, size, and opacity live —
 Copy the shaders to your Ghostty config folder:
 
 ```bash
-git clone https://github.com/ThreeRockStudios/ghostty-nofear-eyes.git
+git clone https://github.com/threerockstudios/ghostty-nofear-eyes.git
 mkdir -p ~/.config/ghostty/shaders
 cp ghostty-nofear-eyes/shaders/*.glsl ~/.config/ghostty/shaders/
 ```
