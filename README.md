@@ -10,7 +10,7 @@ Animated cursor-tracking eye shaders for [Ghostty](https://ghostty.org/), inspir
 
 ## Demo
 
-https://github.com/user-attachments/assets/5920ce6f-176a-48cd-9ff9-7cb2000f6f25
+https://github.com/user-attachments/assets/adc85d77-8613-4732-ae28-1ccc3c94fae6
 
 ## Visual Gallery
 
