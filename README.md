@@ -74,7 +74,7 @@ https://github.com/user-attachments/assets/adc85d77-8613-4732-ae28-1ccc3c94fae6
 
 ### macOS App
 
-Switch styles in one click and customize iris, brows, size, and opacity live — no config edits required.
+> Switch styles in one click and customize iris, brows, size, and opacity live — no config edits required.
 
 <a href="https://www.threerockstudios.com/nofear">
   <picture>
