@@ -6,6 +6,16 @@
 
 Animated cursor-tracking eye shaders for [Ghostty](https://ghostty.org/), inspired by `cowsay` (`eyes.cow`) and 90s NO FEAR decals. They follow your cursor smoothly, blink on their own, and adapt to dark and light themes without getting in the way of text.
 
+<p>
+  <a href="https://www.threerockstudios.com/nofear">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="previews/mac-app-store-white.svg">
+      <source media="(prefers-color-scheme: light)" srcset="previews/mac-app-store-black.svg">
+      <img src="previews/mac-app-store-black.svg" alt="Download on the Mac App Store" height="44">
+    </picture>
+  </a>
+</p>
+
 </div>
 
 ## Demo
