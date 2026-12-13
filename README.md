@@ -50,6 +50,12 @@ https://github.com/user-attachments/assets/adc85d77-8613-4732-ae28-1ccc3c94fae6
 
 ![nofear-cocked](previews/nofear-cocked.gif)
 
+### 7. [`nofear-perspective-right`](shaders/nofear-perspective-right.glsl) · [static png](previews/nofear-perspective-right.png)
+
+> Right-dominant 3/4 perspective NO FEAR eyes with a sweeping outer-right horn-hook brow.
+
+![nofear-perspective-right](previews/nofear-perspective-right.gif)
+
 ## Quick Install
 
 Copy the shaders to your Ghostty config folder:
@@ -69,6 +75,7 @@ custom-shader = shaders/cowsay-eyes-red.glsl
 # custom-shader = shaders/nofear-twin.glsl
 # custom-shader = shaders/nofear-perspective.glsl
 # custom-shader = shaders/nofear-cocked.glsl
+# custom-shader = shaders/nofear-perspective-right.glsl
 custom-shader-animation = true
 ```
 
