@@ -12,6 +12,13 @@ Animated cursor-tracking eye shaders for [Ghostty](https://ghostty.org/), inspir
 
 https://github.com/user-attachments/assets/adc85d77-8613-4732-ae28-1ccc3c94fae6
 
+## Contents
+
+- [Visual Gallery](#visual-gallery)
+- [Install](#install) · [macOS App](#macos-app) · [Manual](#manual)
+- [Inspiration](#inspiration)
+- [Credits](#credits)
+
 ## Visual Gallery
 
 ### 1. [`cowsay-eyes`](shaders/cowsay-eyes.glsl) · [static png](previews/cowsay-eyes.png)
