@@ -6,23 +6,22 @@
 
 Animated cursor-tracking eye shaders for [Ghostty](https://ghostty.org/), inspired by `cowsay` (`eyes.cow`) and 90s NO FEAR decals. They follow your cursor smoothly, blink on their own, and adapt to dark and light themes without getting in the way of text.
 
+<p>
+  <a href="#demo">Demo</a> ·
+  <a href="#visual-gallery">Gallery</a> ·
+  <a href="#install">Install</a> ·
+  <a href="https://www.threerockstudios.com/nofear"><strong>Live Demo &amp; macOS App ↗</strong></a>
+</p>
+
 </div>
 
 ## Demo
 
 https://github.com/user-attachments/assets/adc85d77-8613-4732-ae28-1ccc3c94fae6
 
-## macOS App
-
-Switch eye styles in one click and customize iris, brows, size, and opacity live without editing your Ghostty config with **[NoFear](https://www.threerockstudios.com/nofear)** for macOS:
-
-<a href="https://www.threerockstudios.com/nofear">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="previews/mac-app-store-white.svg">
-    <source media="(prefers-color-scheme: light)" srcset="previews/mac-app-store-black.svg">
-    <img src="previews/mac-app-store-black.svg" alt="Download on the Mac App Store" height="40">
-  </picture>
-</a>
+<p align="center">
+  <sub>Try all 7 eyes live in your browser or get the 1-click macOS app → <a href="https://www.threerockstudios.com/nofear"><strong>NoFear</strong></a></sub>
+</p>
 
 ## Visual Gallery
 
@@ -68,9 +67,21 @@ Switch eye styles in one click and customize iris, brows, size, and opacity live
 
 ![nofear-cocked](previews/nofear-cocked.gif)
 
-## Quick Install
+## Install
 
-> Prefer one-click switching and live color customization? Use **[NoFear for macOS](https://www.threerockstudios.com/nofear)** — or install the shaders manually below.
+### macOS App (NoFear)
+
+Switch styles in one click and customize iris, brows, size, and opacity live — no config edits required.
+
+<a href="https://www.threerockstudios.com/nofear">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="previews/mac-app-store-white.svg">
+    <source media="(prefers-color-scheme: light)" srcset="previews/mac-app-store-black.svg">
+    <img src="previews/mac-app-store-black.svg" alt="Download on the Mac App Store" height="40">
+  </picture>
+</a>
+
+### Manual (Ghostty config)
 
 Copy the shaders to your Ghostty config folder:
 
