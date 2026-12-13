@@ -82,7 +82,7 @@ Switch styles in one click and customize iris, brows, size, and opacity live —
 Copy the shaders to your Ghostty config folder:
 
 ```bash
-git clone https://github.com/exwyezed/ghostty-nofear-eyes.git
+git clone https://github.com/ThreeRockStudios/ghostty-nofear-eyes.git
 mkdir -p ~/.config/ghostty/shaders
 cp ghostty-nofear-eyes/shaders/*.glsl ~/.config/ghostty/shaders/
 ```
