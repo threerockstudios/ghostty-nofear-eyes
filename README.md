@@ -6,22 +6,11 @@
 
 Animated cursor-tracking eye shaders for [Ghostty](https://ghostty.org/), inspired by `cowsay` (`eyes.cow`) and 90s NO FEAR decals. They follow your cursor smoothly, blink on their own, and adapt to dark and light themes without getting in the way of text.
 
-<p>
-  <a href="#demo">Demo</a> ·
-  <a href="#visual-gallery">Gallery</a> ·
-  <a href="#install">Install</a> ·
-  <a href="https://www.threerockstudios.com/nofear"><strong>Live Demo &amp; macOS App ↗</strong></a>
-</p>
-
 </div>
 
 ## Demo
 
 https://github.com/user-attachments/assets/adc85d77-8613-4732-ae28-1ccc3c94fae6
-
-<p align="center">
-  <sub>Try all 7 eyes live in your browser or get the 1-click macOS app → <a href="https://www.threerockstudios.com/nofear"><strong>NoFear</strong></a></sub>
-</p>
 
 ## Visual Gallery
 
@@ -81,7 +70,7 @@ Switch styles in one click and customize iris, brows, size, and opacity live —
   </picture>
 </a>
 
-### Manual (Ghostty config)
+### Manual
 
 Copy the shaders to your Ghostty config folder:
 
