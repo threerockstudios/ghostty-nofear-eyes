@@ -122,5 +122,5 @@ This pack started from the classic `cowsay -f eyes` ASCII art (`eyes.cow`), comb
 
 ## Credits
 
-- **cmgriffing** ([Twitter](https://twitter.com/cmgriffing) / [Twitch](https://www.twitch.tv/cmgriffing)) for sharing the original [watchful-eyes](https://github.com/cmgriffing/ghostty-shaders/tree/main#watchful-eyes) shader live on stream when asked.
+- **[cmgriffing](https://x.com/cmgriffing)** for sharing the original [watchful-eyes](https://github.com/cmgriffing/ghostty-shaders/tree/main#watchful-eyes) shader live on stream when asked.
 - [MIT License](LICENSE).
