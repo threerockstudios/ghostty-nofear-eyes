@@ -25,7 +25,7 @@ https://github.com/user-attachments/assets/adc85d77-8613-4732-ae28-1ccc3c94fae6
 
 ## Visual Gallery
 
-> [!TIP]
+> [!NOTE]
 > GIFs are limited to 256 colors — open **static png** for full Retina quality.
 
 ### 1. [`cowsay-eyes`](shaders/cowsay-eyes.glsl) · [static png](previews/cowsay-eyes.png)
