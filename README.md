@@ -8,41 +8,43 @@ Animated cursor-tracking eye shaders for [Ghostty](https://ghostty.org/), inspir
 
 </div>
 
+## Demo
+
+[Ghostty + Vim live typing *The Litany Against Fear* (`nofear-twin.glsl`)](previews/demo.mov)
+
 ## Visual Gallery
 
-**Demo:** [Ghostty + Vim (`nofear-twin.glsl`)](previews/demo.mp4)
-
-### [`cowsay-eyes.glsl`](shaders/cowsay-eyes.glsl)
+### 1. [`cowsay-eyes`](shaders/cowsay-eyes.glsl)
 Classic `eyes.cow` silhouette with teal irises. ([static png](previews/cowsay-eyes.png))
 
 ![cowsay-eyes](previews/cowsay-eyes.gif)
 
-### [`cowsay-eyes-red.glsl`](shaders/cowsay-eyes-red.glsl)
+### 2. [`cowsay-eyes-red`](shaders/cowsay-eyes-red.glsl)
 Classic `eyes.cow` silhouette with red irises. ([static png](previews/cowsay-eyes-red.png))
 
 ![cowsay-eyes-red](previews/cowsay-eyes-red.gif)
 
-### [`cowsay-eyes-nofear.glsl`](shaders/cowsay-eyes-nofear.glsl)
+### 3. [`cowsay-eyes-nofear`](shaders/cowsay-eyes-nofear.glsl)
 Classic `eyes.cow` silhouette with red irises and obsidian-black NO FEAR brows. ([static png](previews/cowsay-eyes-nofear.png))
 
 ![cowsay-eyes-nofear](previews/cowsay-eyes-nofear.gif)
 
-### [`nofear-twin.glsl`](shaders/nofear-twin.glsl)
+### 4. [`nofear-twin`](shaders/nofear-twin.glsl)
 Symmetric V-angled 90s NO FEAR brush-ink eyes. ([static png](previews/nofear-twin.png))
 
 ![nofear-twin](previews/nofear-twin.gif)
 
-### [`nofear-perspective.glsl`](shaders/nofear-perspective.glsl)
+### 5. [`nofear-perspective`](shaders/nofear-perspective.glsl)
 3/4 perspective NO FEAR eyes with a sweeping horn-hook brow. ([static png](previews/nofear-perspective.png))
 
 ![nofear-perspective](previews/nofear-perspective.gif)
 
-### [`nofear-cocked.glsl`](shaders/nofear-cocked.glsl)
+### 6. [`nofear-cocked`](shaders/nofear-cocked.glsl)
 Asymmetric cocked-eyebrow NO FEAR eyes. ([static png](previews/nofear-cocked.png))
 
 ![nofear-cocked](previews/nofear-cocked.gif)
 
-## Quick Start
+## Quick Install
 
 Copy the shaders to your Ghostty config folder:
 
@@ -68,8 +70,16 @@ Reload Ghostty with `⌘⇧,` (macOS) or `Ctrl+Shift+,` (Linux).
 
 For motion curves, compositing, and SPIR-V validation details, see [TECHNICAL.md](TECHNICAL.md).
 
+## Inspiration
+
+This pack started from the classic `cowsay -f eyes` ASCII art (`eyes.cow`), combined with 90s NO FEAR decal geometry and `watchful-eyes.glsl`.
+
+<p align="center">
+  <img src="previews/inspiration-cowsay.png" alt="cowsay -f eyes" width="389" height="200">
+  <img src="previews/inspiration-nofear.jpg" alt="90s NO FEAR eyes" width="311" height="200">
+</p>
+
 ## Credits
 
 - **cmgriffing** ([Twitter](https://twitter.com/cmgriffing) / [Twitch](https://www.twitch.tv/cmgriffing)) for sharing the original `watchful-eyes.glsl` shader live on stream when asked.
-- `cowsay` (`eyes.cow`) and classic 90s NO FEAR decals.
 - [MIT License](LICENSE).
