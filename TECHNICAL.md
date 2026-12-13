@@ -1,6 +1,6 @@
 # Technical Architecture
 
-All six shaders in [`shaders/`](shaders/) are self-contained, zero-dependency GLSL fragment shaders targeting Ghostty's Shadertoy-style custom shader interface (Metal on macOS via SPIR-V cross-compilation, OpenGL on Linux).
+All seven shaders in [`shaders/`](shaders/) are self-contained, zero-dependency GLSL fragment shaders targeting Ghostty's Shadertoy-style custom shader interface (Metal on macOS via SPIR-V cross-compilation, OpenGL on Linux).
 
 ---
 
@@ -77,9 +77,9 @@ Both eyeballs share this unified vector so binocular alignment stays strictly pa
 ### Text & Caret Preservation (`blendBackground`)
 
 1. Pixels inside `iCurrentCursor` return the untouched `terminal.rgb` immediately so the active caret is never tinted.
-2. Unpremultiplied `terminal.rgb / max(terminal.a, 0.001)` is compared against both native sRGB `iBackgroundColor` and `toLinear(iBackgroundColor)` to auto-detect whether Ghostty's framebuffer is linear or sRGB.
+2. Unpremultiplied `terminal.rgb / max(terminal.a, 0.001)` is compared against both native sRGB `iBackgroundColor` and `toLinear(iBackgroundColor)` using a fixed-point guard (`linearError + 0.002 < nativeError`) to auto-detect whether Ghostty's framebuffer is linear or sRGB without false-positive double-gamma darkening on pure `#ffffff` / `#000000` native sRGB themes.
 3. Pixels deviating from the background color are masked out (`1.0 - smoothstep(0.001, 0.025, error)`).
-4. Four cardinal `nearbyInk` taps at `±1.6 px` attenuate the mask by up to `84%` adjacent to glyphs, preserving a clean halo around antialiased subpixel text edges.
+4. `nearbyInk` samples a soft margin around antialiased subpixel text edges: four cardinal taps at `±1.6 px` (attenuating by up to `84%`) on dark themes, smoothly expanding to an 8-neighbor ring (cardinal + `0.707r` diagonal taps at `r = 1.9 px`, attenuating by up to `90%`) on light themes to keep dark glyphs crisp without jagged cutouts.
 
 ### Dark & Light Theme Blending
 
@@ -89,7 +89,7 @@ Theme brightness is sampled continuously from Rec. 709 background luminance:
 float lightTheme = smoothstep(0.32, 0.76, dot(iBackgroundColor, vec3(0.21, 0.72, 0.07)));
 ```
 
-Ink contrast, sclera brightness, lid shading, drop-shadow weight, and specular catchlights smoothly interpolate between dark-theme and light-theme palettes without hardcoded theme checks.
+Dark themes preserve full atmospheric contrast, while light themes smoothly interpolate into a theme-harmonized palette derived from `iBackgroundColor` and `iForegroundColor`: structural ink, sculpted brows (with upper bevel sheen), and creases soften into readable graphite/charcoal so dark terminal text remains legible right over the artwork; sclera, eyelids, and drop shadows inherit the active paper/pastel tint; and chromatic irises retain lively ruby/teal vibrancy with crisp specular catchlights.
 
 ---
 

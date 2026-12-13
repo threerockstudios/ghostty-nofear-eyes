@@ -34,15 +34,21 @@ vec3 blendBackground(vec4 terminal, vec2 pixel, vec3 tint, float opacity) {
     vec3 sampleRGB = terminal.rgb / max(terminal.a, 0.001);
     float nativeError = distance(sampleRGB, iBackgroundColor);
     float linearError = distance(sampleRGB, toLinear(iBackgroundColor));
-    bool linear = linearError <= nativeError;
+    bool linear = linearError + 0.002 < nativeError;
     float error = linear ? linearError : nativeError;
     float mask = 1.0 - smoothstep(0.001, 0.025, error);
     // Preserve a soft margin of the original background around antialiased glyphs.
+    float lightTheme = smoothstep(0.32, 0.76, dot(iBackgroundColor, vec3(0.21, 0.72, 0.07)));
     vec3 background = linear ? toLinear(iBackgroundColor) : iBackgroundColor;
-    vec2 gap = vec2(1.6, 0.0);
-    float ink = max(max(nearbyInk(pixel + gap, background), nearbyInk(pixel - gap, background)),
-                    max(nearbyInk(pixel + gap.yx, background), nearbyInk(pixel - gap.yx, background)));
-    mask *= 1.0 - 0.84 * ink;
+    float gapLen = mix(1.6, 1.9, lightTheme);
+    vec2 gap = vec2(gapLen, 0.0);
+    vec2 diag = vec2(0.70710678 * gapLen);
+    float inkCard = max(max(nearbyInk(pixel + gap, background), nearbyInk(pixel - gap, background)),
+                        max(nearbyInk(pixel + gap.yx, background), nearbyInk(pixel - gap.yx, background)));
+    float inkDiag = max(max(nearbyInk(pixel + diag, background), nearbyInk(pixel - diag, background)),
+                        max(nearbyInk(pixel + vec2(diag.x, -diag.y), background), nearbyInk(pixel + vec2(-diag.x, diag.y), background)));
+    float ink = max(inkCard, inkDiag * lightTheme);
+    mask *= 1.0 - mix(0.84, 0.90, lightTheme) * ink;
     vec3 paint = linear ? toLinear(tint) : tint;
     return mix(terminal.rgb, paint * terminal.a, opacity * mask);
 }
@@ -416,17 +422,25 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
 
     // Theme-harmonized hybrid 90s brush-ink + 3D shading palette (dark & light themes).
     float lightTheme = smoothstep(0.32, 0.76, dot(iBackgroundColor, vec3(0.21, 0.72, 0.07)));
-    vec3 inkCol = mix(vec3(0.012, 0.015, 0.022), vec3(0.026, 0.028, 0.033), lightTheme);
-    vec3 inkSheen = mix(mix(iBackgroundColor, iForegroundColor, 0.22), vec3(0.08, 0.09, 0.11), lightTheme);
+    vec3 lightInkTarget = mix(vec3(0.06, 0.07, 0.09), iForegroundColor * 0.45, 0.38);
+    vec3 lightInkCore   = mix(iBackgroundColor, lightInkTarget, 0.44);
+    vec3 lightInkSheen  = mix(iBackgroundColor, lightInkTarget, 0.24);
+    vec3 lightScleraHi  = mix(iBackgroundColor, vec3(1.0), 0.55);
+    vec3 lightScleraSh  = mix(iBackgroundColor * 0.72, mix(iBackgroundColor, iForegroundColor, 0.28), 0.35);
+    vec3 lightLidBase   = mix(iBackgroundColor * 0.74, mix(iBackgroundColor, iForegroundColor, 0.28), 0.40);
+    vec3 lightLidHi     = mix(iBackgroundColor * 0.90, mix(iBackgroundColor, iForegroundColor, 0.12), 0.40);
+
+    vec3 inkCol = mix(vec3(0.012, 0.015, 0.022), lightInkCore, lightTheme);
+    vec3 inkSheen = mix(mix(iBackgroundColor, iForegroundColor, 0.22), lightInkSheen, lightTheme);
     vec3 scleraBright = mix(mix(iBackgroundColor, mix(iForegroundColor, vec3(0.89, 0.93, 0.94), 0.50), 0.74),
-                            vec3(0.975, 0.98, 0.97), lightTheme);
+                            lightScleraHi, lightTheme);
     vec3 scleraShade  = mix(mix(iBackgroundColor, vec3(0.33, 0.40, 0.46), 0.56),
-                            vec3(0.76, 0.79, 0.82), lightTheme);
+                            lightScleraSh, lightTheme);
     vec3 lidBase = mix(mix(iBackgroundColor, iForegroundColor, 0.17),
-                       mix(iBackgroundColor, vec3(0.75, 0.74, 0.71), 0.76), lightTheme);
+                       lightLidBase, lightTheme);
     vec3 lidHi   = mix(mix(iBackgroundColor, iForegroundColor, 0.30),
-                       mix(iBackgroundColor, vec3(0.89, 0.87, 0.84), 0.82), lightTheme);
-    vec3 shCol   = mix(vec3(0.012, 0.016, 0.024), vec3(0.55, 0.57, 0.59), lightTheme);
+                       lightLidHi, lightTheme);
+    vec3 shCol   = mix(vec3(0.012, 0.016, 0.024), iBackgroundColor * 0.66, lightTheme);
 
     // 4. Evaluate symmetric half-eye SDFs (mirrored cleanly across x = 0).
     bool isRight = (p.x >= 0.0);
@@ -449,15 +463,15 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     float uSh, lSh, ueSh;
     float dScleraSh = sdTwinSclera(qSh, lidOpenBoost, eSh, uSh, lSh, ueSh);
     float dInkSh = sdTwinInkSilhouette(qSh, qBrowSh, dScleraSh, eSh, browLift, browFurrow, (pSh.x >= 0.0 ? 1.0 : -1.0) * browTilt);
-    float dropShadow = 0.34 * (1.0 - smoothstep(-0.04, 0.16, dInkSh));
+    float rawShadow = 1.0 - smoothstep(-0.04, 0.16, dInkSh);
 
     float inkMask   = 1.0 - smoothstep(-aa, aa, dInk);
     float innerMask = 1.0 - smoothstep(-aa, aa, dSclera);
 
-    // Subtle crisp obsidian edge sheen along the upper brow crest (keeps jet-black brush ink readable on very dark themes).
+    // Subtle crisp obsidian edge sheen along the upper brow crest (keeps sculpted 3D bevel on dark & light themes).
     float browTopEdge = smoothstep(0.0, 0.09, -dInk) * (1.0 - smoothstep(0.09, 0.20, -dInk));
     float browSheenMask = smoothstep(0.18, 0.92, qBrow.y) * smoothstep(0.06, 0.22, e.y) * browTopEdge * (1.0 - innerMask);
-    vec3 brushInkCol = mix(inkCol, inkSheen, 0.28 * browSheenMask * (1.0 - lightTheme));
+    vec3 brushInkCol = mix(inkCol, inkSheen, mix(0.28, 0.52, lightTheme) * browSheenMask);
 
     // 5. Eye interior shading (3D sclera + angled upper shadow band + ruby iris/pupil + V-angled eyelids).
     vec3 eyeArt = brushInkCol;
@@ -496,16 +510,17 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
         float irisR = 0.385;
         float rIris = length(relForeshort);
         float irisMask = 1.0 - smoothstep(irisR - aa, irisR + aa, rIris);
+        float lightKeep = 0.0;
 
         if (irisMask > 0.001) {
             float rN = clamp(rIris / irisR, 0.0, 1.0);
             float ang = atan(relForeshort.y, relForeshort.x + 1e-5);
 
             // Deep NO FEAR ruby-crimson iris: oxblood upper arch, glowing ruby lower crescent.
-            vec3 irisDark = vec3(0.24, 0.038, 0.048);
-            vec3 irisMid  = vec3(0.58, 0.085, 0.095);
-            vec3 irisGlow = vec3(0.88, 0.22,  0.17);
-            vec3 limbal   = vec3(0.11, 0.020, 0.026);
+            vec3 irisDark = mix(vec3(0.24, 0.038, 0.048), mix(vec3(0.46, 0.10, 0.12), iBackgroundColor, 0.22), lightTheme);
+            vec3 irisMid  = mix(vec3(0.58, 0.085, 0.095), mix(vec3(0.78, 0.12, 0.14), iBackgroundColor, 0.20), lightTheme);
+            vec3 irisGlow = mix(vec3(0.88, 0.22,  0.17),  mix(vec3(0.96, 0.26, 0.19), iBackgroundColor, 0.14), lightTheme);
+            vec3 limbal   = mix(vec3(0.11, 0.020, 0.026), mix(vec3(0.28, 0.08, 0.10), iBackgroundColor, 0.26), lightTheme);
 
             float upperShade = smoothstep(0.55, -0.65, relForeshort.y / irisR);
             float streaks = 0.5 + 0.5 * cos(ang * 18.0 + 1.4 * sin(ang * 6.0));
@@ -516,10 +531,11 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
             float limbalRing = smoothstep(0.76, 0.93, rN);
             irisCol = mix(irisCol, limbal, 0.88 * limbalRing);
 
-            // Crisp jet-black pupil (dilates subtly on direct eye contact).
+            // Crisp jet-black pupil on dark themes, deep clean graphite-charcoal pupil on light themes.
             float pupilR = 0.168 + 0.016 * directContact - 0.014 * max(startle, 0.0);
             float pupilMask = 1.0 - smoothstep(pupilR - aa, pupilR + aa, rIris);
-            irisCol = mix(irisCol, vec3(0.030, 0.020, 0.024), pupilMask);
+            vec3 pupilCol = mix(vec3(0.030, 0.020, 0.024), mix(iBackgroundColor, vec3(0.06, 0.055, 0.07), 0.66), lightTheme);
+            irisCol = mix(irisCol, pupilCol, pupilMask);
 
             // Double glossy catchlights + subtle curved lower-right rim reflection with corneal depth parallax.
             vec2 relCornea = rel + gSph * 0.032;
@@ -534,10 +550,11 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
             float arcBand = (1.0 - smoothstep(0.028, 0.068, abs(rCornea - 0.72)))
                           * smoothstep(-1.35, -0.95, aCornea) * (1.0 - smoothstep(-0.35, -0.05, aCornea));
 
-            vec3 glintCol = mix(vec3(0.95, 0.92, 0.92), vec3(0.99, 0.98, 0.98), lightTheme);
-            irisCol = mix(irisCol, glintCol, 0.88 * glint1);
-            irisCol = mix(irisCol, glintCol, 0.68 * glint2);
-            irisCol = mix(irisCol, glintCol, 0.34 * arcBand);
+            vec3 glintCol = mix(vec3(0.95, 0.92, 0.92), vec3(0.995, 0.99, 0.99), lightTheme);
+            irisCol = mix(irisCol, glintCol, mix(0.88, 0.94, lightTheme) * glint1);
+            irisCol = mix(irisCol, glintCol, mix(0.68, 0.74, lightTheme) * glint2);
+            irisCol = mix(irisCol, glintCol, mix(0.34, 0.40, lightTheme) * arcBand);
+            lightKeep = max(max(glint1, glint2 * 0.85) * 0.92, pupilMask * 0.55) * irisMask * lightTheme;
 
             sclera = mix(sclera, irisCol, irisMask);
         }
@@ -560,7 +577,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
         float graphicBand = 1.0 - smoothstep(0.20, 0.255, dBelowLid);
         float softFalloff = 1.0 - smoothstep(0.0, 0.35, dBelowLid);
         float lidShadeAmt = (0.20 * graphicBand + 0.12 * softFalloff) * (1.0 + 0.22 * eyeBlink);
-        sclera *= 1.0 - lidShadeAmt;
+        sclera *= 1.0 - lidShadeAmt * mix(1.0, mix(1.0, 0.78, irisMask), lightTheme) * (1.0 - lightKeep);
         // Cool graphic shadow tint on the white sclera band (matching ref_twin_grid.png).
         sclera = mix(sclera, scleraShade * 0.95, 0.30 * graphicBand * (1.0 - irisMask));
 
@@ -582,15 +599,16 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
 
         vec3 eyeInterior = mix(sclera, lowerLidCol, lowerCover);
         eyeInterior = mix(eyeInterior, upperLidCol, upperCover);
-        eyeInterior = mix(eyeInterior, inkCol, clamp(max(upperLash, lowerLash * 0.72), 0.0, 1.0));
+        eyeInterior = mix(eyeInterior, inkCol, clamp(max(upperLash, lowerLash * 0.72), 0.0, 1.0) * mix(1.0, 0.84, lightTheme));
         eyeArt = mix(brushInkCol, eyeInterior, innerMask);
     }
 
     // Final scene composition over terminal background.
+    float shadowAmt = rawShadow * mix(0.34 * 0.65, 0.34, lightTheme);
     vec3 scene = iBackgroundColor;
-    scene = mix(scene, shCol, dropShadow * (lightTheme > 0.5 ? 0.28 : 0.65));
+    scene = mix(scene, shCol, shadowAmt);
     scene = mix(scene, eyeArt, inkMask);
 
-    float totalOpacity = max(inkMask, dropShadow * 0.65);
+    float totalOpacity = max(inkMask, shadowAmt);
     fragColor = vec4(blendBackground(terminal, fragCoord, scene, totalOpacity), terminal.a);
 }
