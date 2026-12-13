@@ -4,16 +4,6 @@
 
 # ghostty-nofear-eyes
 
-<p>
-  <a href="https://www.threerockstudios.com/nofear">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="previews/mac-app-store-white.svg">
-      <source media="(prefers-color-scheme: light)" srcset="previews/mac-app-store-black.svg">
-      <img src="previews/mac-app-store-black.svg" alt="Download on the Mac App Store" height="44">
-    </picture>
-  </a>
-</p>
-
 Animated cursor-tracking eye shaders for [Ghostty](https://ghostty.org/), inspired by `cowsay` (`eyes.cow`) and 90s NO FEAR decals. They follow your cursor smoothly, blink on their own, and adapt to dark and light themes without getting in the way of text.
 
 </div>
@@ -21,6 +11,18 @@ Animated cursor-tracking eye shaders for [Ghostty](https://ghostty.org/), inspir
 ## Demo
 
 https://github.com/user-attachments/assets/adc85d77-8613-4732-ae28-1ccc3c94fae6
+
+## macOS App
+
+Switch eye styles in one click and customize iris, brows, size, and opacity live without editing your Ghostty config with **[NoFear](https://www.threerockstudios.com/nofear)** for macOS:
+
+<a href="https://www.threerockstudios.com/nofear">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="previews/mac-app-store-white.svg">
+    <source media="(prefers-color-scheme: light)" srcset="previews/mac-app-store-black.svg">
+    <img src="previews/mac-app-store-black.svg" alt="Download on the Mac App Store" height="40">
+  </picture>
+</a>
 
 ## Visual Gallery
 
@@ -67,6 +69,8 @@ https://github.com/user-attachments/assets/adc85d77-8613-4732-ae28-1ccc3c94fae6
 ![nofear-cocked](previews/nofear-cocked.gif)
 
 ## Quick Install
+
+> Prefer one-click switching and live color customization? Use **[NoFear for macOS](https://www.threerockstudios.com/nofear)** — or install the shaders manually below.
 
 Copy the shaders to your Ghostty config folder:
 
