@@ -24,7 +24,7 @@ Try all 7 eyes live in your browser at [threerockstudios.com/nofear](https://www
 ## Visual Gallery
 
 > [!TIP]
-> GIFs are compressed to 256 colors — click **static png** on any variant below to see the full-resolution Retina shading and crisp anti-aliased detail.
+> GIFs are limited to 256 colors — open **static png** for full Retina quality.
 
 ### 1. [`cowsay-eyes`](shaders/cowsay-eyes.glsl) · [static png](previews/cowsay-eyes.png)
 
