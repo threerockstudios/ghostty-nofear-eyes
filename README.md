@@ -4,7 +4,7 @@
 
 # ghostty-nofear-eyes
 
-Animated cursor-tracking eye shaders for [Ghostty](https://ghostty.org/), inspired by `cowsay -f eyes` and 90s NO FEAR decals. They follow your cursor smoothly, blink on their own, and adapt to dark and light themes.
+Animated cursor-tracking eye shaders for [Ghostty 1.3+](https://ghostty.org/), inspired by `cowsay -f eyes` and 90s NO FEAR decals. They follow your cursor smoothly, blink on their own, and adapt to dark and light themes.
 
 </div>
 
