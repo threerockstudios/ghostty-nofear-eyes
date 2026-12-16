@@ -78,9 +78,9 @@ https://github.com/user-attachments/assets/adc85d77-8613-4732-ae28-1ccc3c94fae6
 
 <a href="https://www.threerockstudios.com/nofear">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="previews/mac-app-store-white.svg">
-    <source media="(prefers-color-scheme: light)" srcset="previews/mac-app-store-black.svg">
-    <img src="previews/mac-app-store-black.svg" alt="Download on the Mac App Store" height="48">
+    <source media="(prefers-color-scheme: dark)" srcset="previews/download-macos-white.svg">
+    <source media="(prefers-color-scheme: light)" srcset="previews/download-macos-black.svg">
+    <img src="previews/download-macos-black.svg" alt="Download for macOS" height="44">
   </picture>
 </a>
 
