@@ -76,13 +76,19 @@ https://github.com/user-attachments/assets/adc85d77-8613-4732-ae28-1ccc3c94fae6
 
 > Switch styles in one click and customize iris, brows, size, and opacity live — no config edits required.
 
-<a href="https://www.threerockstudios.com/nofear">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="previews/download-macos-white.svg">
-    <source media="(prefers-color-scheme: light)" srcset="previews/download-macos-black.svg">
-    <img src="previews/download-macos-black.svg" alt="Download for macOS" height="44">
-  </picture>
-</a>
+<p align="center">
+  <a href="https://www.threerockstudios.com/nofear">
+    <img src="previews/app-icon.png" alt="NoFear for macOS" width="88">
+  </a>
+  <br>
+  <a href="https://www.threerockstudios.com/nofear">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="previews/download-macos-white.svg">
+      <source media="(prefers-color-scheme: light)" srcset="previews/download-macos-black.svg">
+      <img src="previews/download-macos-black.svg" alt="Download for macOS" height="44">
+    </picture>
+  </a>
+</p>
 
 ### Manual
 
