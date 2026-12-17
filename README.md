@@ -1,104 +1,98 @@
 <div align="center">
 
-<img src="previews/hero.png" alt="cowsay-eyes-red" width="680">
+<img src="previews/hero.png" alt="NoFear cursor-tracking eyes for Ghostty" width="560">
 
 # ghostty-nofear-eyes
 
-Animated cursor-tracking eye shaders for [Ghostty 1.3+](https://ghostty.org/), inspired by `cowsay -f eyes` and 90s NO FEAR decals. They follow your cursor smoothly, blink on their own, and adapt to dark and light themes.
+Cursor-tracking eye shaders for [Ghostty 1.3+](https://ghostty.org/), inspired by `cowsay -f eyes` and 90s NO FEAR decals.<br>
+Follows your cursor smoothly, blinks naturally, and adapts to dark and light themes.
+
+<sub><a href="https://www.threerockstudios.com/nofear">Try all 8 styles live in your browser → threerockstudios.com/nofear</a></sub>
 
 </div>
 
-## Demo
+## NoFear for macOS
 
-https://github.com/user-attachments/assets/adc85d77-8613-4732-ae28-1ccc3c94fae6
+The easiest way to use these shaders on macOS is **NoFear** — a free, native Metal studio app that switches styles in one click and customizes everything live without editing GLSL or touching your Ghostty config by hand.
 
-<p align="center">
-  <sub>Try all 8 eyes live in your browser at <a href="https://www.threerockstudios.com/nofear">threerockstudios.com/nofear</a>.</sub>
-</p>
-
-## Contents
-
-- [Visual Gallery](#visual-gallery)
-- [Quick Install](#quick-install) · [macOS App](#macos-app) · [Manual](#manual)
-- [Inspiration](#inspiration)
-- [Credits](#credits)
-
-## Visual Gallery
-
-> [!NOTE]
-> GIFs are limited to 256 colors — open **static png** for full Retina quality.
-
-### 1. [`cowsay-eyes`](shaders/cowsay-eyes.glsl) · [static png](previews/cowsay-eyes.png)
-
-> Classic `eyes.cow` silhouette with teal irises.
-
-![cowsay-eyes](previews/cowsay-eyes.gif)
-
-### 2. [`cowsay-eyes-red`](shaders/cowsay-eyes-red.glsl) · [static png](previews/cowsay-eyes-red.png)
-
-> Classic `eyes.cow` silhouette with red irises.
-
-![cowsay-eyes-red](previews/cowsay-eyes-red.gif)
-
-### 3. [`cowsay-eyes-nofear`](shaders/cowsay-eyes-nofear.glsl) · [static png](previews/cowsay-eyes-nofear.png)
-
-> Classic `eyes.cow` silhouette with red irises and obsidian-black NO FEAR brows.
-
-![cowsay-eyes-nofear](previews/cowsay-eyes-nofear.gif)
-
-### 4. [`nofear-twin`](shaders/nofear-twin.glsl) · [static png](previews/nofear-twin.png)
-
-> Symmetric V-angled 90s NO FEAR brush-ink eyes.
-
-![nofear-twin](previews/nofear-twin.gif)
-
-### 5. [`nofear-perspective`](shaders/nofear-perspective.glsl) · [static png](previews/nofear-perspective.png)
-
-> 3/4 perspective NO FEAR eyes with a sweeping horn-hook brow.
-
-![nofear-perspective](previews/nofear-perspective.gif)
-
-### 6. [`nofear-perspective-right`](shaders/nofear-perspective-right.glsl) · [static png](previews/nofear-perspective-right.png)
-
-> Right-dominant 3/4 perspective NO FEAR eyes with a sweeping outer-right horn-hook brow.
-
-![nofear-perspective-right](previews/nofear-perspective-right.gif)
-
-### 7. [`nofear-cocked`](shaders/nofear-cocked.glsl) · [static png](previews/nofear-cocked.png)
-
-> Asymmetric cocked-eyebrow NO FEAR eyes.
-
-![nofear-cocked](previews/nofear-cocked.gif)
-
-### 8. [`cowsay-eyes-ascii`](shaders/cowsay-eyes-ascii.glsl) · [static png](previews/cowsay-eyes-ascii.png)
-
-> Classic `cowsay -f eyes` 48×9 ASCII art with analytical Retina monospace glyphs in CRT phosphor green.
-
-![cowsay-eyes-ascii](previews/cowsay-eyes-ascii.gif)
-
-## Quick Install
-
-### macOS App
-
-> Switch styles in one click and customize iris, brows, size, and opacity live — no config edits required.
-
-<p align="center">
-  <a href="https://www.threerockstudios.com/nofear">
-    <img src="previews/app-icon.png" alt="NoFear for macOS" width="88">
+<div align="center">
+  <a href="https://www.threerockstudios.com/nofear/download/macos">
+    <img src="previews/app-icon.png" alt="NoFear for macOS" width="84">
   </a>
   <br>
-  <a href="https://www.threerockstudios.com/nofear">
+  <a href="https://www.threerockstudios.com/nofear/download/macos">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="previews/download-macos-white.svg">
       <source media="(prefers-color-scheme: light)" srcset="previews/download-macos-black.svg">
       <img src="previews/download-macos-black.svg" alt="Download for macOS" height="44">
     </picture>
   </a>
-</p>
+  <br>
+  <sub>Free · macOS 13+ Universal · Apple Notarized · Sparkle 2 updates · <a href="https://www.threerockstudios.com/nofear">Website</a></sub>
+</div>
 
-### Manual
+<br>
 
-Copy the shaders to your Ghostty config folder:
+![NoFear macOS Studio and all 8 eye styles](previews/studio.png)
+
+- **Instant 1-click switching** across all 8 eye styles with safe automatic config backup.
+- **Live customization** for iris & brow colors, ASCII pupil style (`None` / `*` / `·` / `█`), intensity, size, opacity, and blink cadence (`Off` / `Rare` / `Normal`).
+- **Separate Dark & Light presets** compiled into a single adaptive Ghostty shader that follows your terminal theme automatically.
+
+## In Action
+
+https://github.com/user-attachments/assets/adc85d77-8613-4732-ae28-1ccc3c94fae6
+
+## Shaders
+
+All 8 shaders are self-contained, zero-dependency GLSL files that render cleanly behind terminal text and never tint your active cursor.
+
+| # | Shader | Character | Preview |
+| :-: | :--- | :--- | :---: |
+| 1 | [`cowsay-eyes-red.glsl`](shaders/cowsay-eyes-red.glsl) | Classic `eyes.cow` 3/4 scowl with ruby-red irises | [png](previews/cowsay-eyes-red.png) · [gif](previews/cowsay-eyes-red.gif) |
+| 2 | [`cowsay-eyes.glsl`](shaders/cowsay-eyes.glsl) | Classic `eyes.cow` silhouette with cool teal irises | [png](previews/cowsay-eyes.png) · [gif](previews/cowsay-eyes.gif) |
+| 3 | [`cowsay-eyes-nofear.glsl`](shaders/cowsay-eyes-nofear.glsl) | `eyes.cow` proportions with obsidian NO FEAR brows | [png](previews/cowsay-eyes-nofear.png) · [gif](previews/cowsay-eyes-nofear.gif) |
+| 4 | [`nofear-twin.glsl`](shaders/nofear-twin.glsl) | Symmetric V-angled 90s NO FEAR brush-ink eyes | [png](previews/nofear-twin.png) · [gif](previews/nofear-twin.gif) |
+| 5 | [`nofear-perspective.glsl`](shaders/nofear-perspective.glsl) | Left-dominant 3/4 perspective with sweeping horn-hook brow | [png](previews/nofear-perspective.png) · [gif](previews/nofear-perspective.gif) |
+| 6 | [`nofear-perspective-right.glsl`](shaders/nofear-perspective-right.glsl) | Right-dominant 3/4 perspective with outer-right horn-hook brow | [png](previews/nofear-perspective-right.png) · [gif](previews/nofear-perspective-right.gif) |
+| 7 | [`nofear-cocked.glsl`](shaders/nofear-cocked.glsl) | Asymmetric raised-brow skeptic glare | [png](previews/nofear-cocked.png) · [gif](previews/nofear-cocked.gif) |
+| 8 | [`cowsay-eyes-ascii.glsl`](shaders/cowsay-eyes-ascii.glsl) | Classic 48×9 `cowsay -f eyes` in Retina vector SDF CRT phosphor green | [png](previews/cowsay-eyes-ascii.png) · [gif](previews/cowsay-eyes-ascii.gif) |
+
+<details>
+<summary>All 8 animated previews (GIFs)</summary>
+
+> [!NOTE]
+> GIFs are limited to 256 colors — open the **png** links above for full Retina quality, or try all 8 live at [threerockstudios.com/nofear](https://www.threerockstudios.com/nofear).
+
+#### 1. `cowsay-eyes-red`
+![cowsay-eyes-red](previews/cowsay-eyes-red.gif)
+
+#### 2. `cowsay-eyes`
+![cowsay-eyes](previews/cowsay-eyes.gif)
+
+#### 3. `cowsay-eyes-nofear`
+![cowsay-eyes-nofear](previews/cowsay-eyes-nofear.gif)
+
+#### 4. `nofear-twin`
+![nofear-twin](previews/nofear-twin.gif)
+
+#### 5. `nofear-perspective`
+![nofear-perspective](previews/nofear-perspective.gif)
+
+#### 6. `nofear-perspective-right`
+![nofear-perspective-right](previews/nofear-perspective-right.gif)
+
+#### 7. `nofear-cocked`
+![nofear-cocked](previews/nofear-cocked.gif)
+
+#### 8. `cowsay-eyes-ascii`
+![cowsay-eyes-ascii](previews/cowsay-eyes-ascii.gif)
+
+</details>
+
+## Manual Install (Linux / CLI)
+
+Copy the shaders to your Ghostty config directory:
 
 ```bash
 git clone https://github.com/threerockstudios/ghostty-nofear-eyes.git
@@ -120,17 +114,15 @@ custom-shader = shaders/cowsay-eyes-red.glsl
 custom-shader-animation = true
 ```
 
-Reload Ghostty with `⌘⇧,` (macOS) or `Ctrl+Shift+,` (Linux).
-
-For motion curves, compositing, and SPIR-V validation details, see [TECHNICAL.md](TECHNICAL.md).
+Reload Ghostty with `⌘⇧,` (macOS) or `Ctrl+Shift+,` (Linux). For motion curves, compositing, and SPIR-V details, see [TECHNICAL.md](TECHNICAL.md).
 
 ## Inspiration
 
 This pack started from the classic `cowsay -f eyes` ASCII art (`eyes.cow`), combined with 90s NO FEAR decal geometry and `watchful-eyes.glsl`.
 
 <p align="center">
-  <img src="previews/inspiration-cowsay.png" alt="cowsay -f eyes" width="389" height="200">
-  <img src="previews/inspiration-nofear.jpg" alt="90s NO FEAR eyes" width="311" height="200">
+  <img src="previews/inspiration-cowsay.png" alt="cowsay -f eyes" width="360">
+  <img src="previews/inspiration-nofear.jpg" alt="90s NO FEAR eyes" width="288">
 </p>
 
 ## Credits
