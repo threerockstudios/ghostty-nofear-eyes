@@ -512,7 +512,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
 
     // 3. Theme adaptation & classic CRT phosphor green palette.
     float lightTheme = smoothstep(0.32, 0.76, dot(iBackgroundColor, vec3(0.2126, 0.7152, 0.0722)));
-    vec3 asciiMain = mix(vec3(0.00, 0.84, 0.24), mix(vec3(0.05, 0.44, 0.16), iBackgroundColor, 0.04), lightTheme);
+    vec3 asciiMain = mix(vec3(0.00, 0.84, 0.24), mix(vec3(0.08, 0.09, 0.11), iBackgroundColor, 0.04), lightTheme);
     vec3 asciiBrow = asciiMain;
     float asciiIntensity = 1.0;
     int asciiPupil = 3;
