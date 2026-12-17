@@ -13,7 +13,7 @@ Follows your cursor smoothly, blinks naturally, and adapts to dark and light the
 
 ## NoFear for macOS
 
-The easiest way to use these shaders on macOS is **NoFear** — a free, native Metal studio app that switches styles in one click and customizes everything live without editing GLSL or touching your Ghostty config by hand.
+The easiest way to use these shaders on macOS is **NoFear** — a free, native macOS app that switches styles in one click and customizes everything live without editing GLSL or touching your Ghostty config by hand.
 
 <div align="center">
   <a href="https://www.threerockstudios.com/nofear/download/macos">
@@ -28,7 +28,7 @@ The easiest way to use these shaders on macOS is **NoFear** — a free, native M
     </picture>
   </a>
   <br>
-  <sub>Free · macOS 13+ Universal · Apple Notarized · Sparkle 2 updates · <a href="https://www.threerockstudios.com/nofear">Website</a></sub>
+  <sub>Free · macOS 13+ Universal · Apple Notarized · <a href="https://www.threerockstudios.com/nofear">Website</a></sub>
 </div>
 
 <br>
