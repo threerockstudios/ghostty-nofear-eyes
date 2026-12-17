@@ -615,13 +615,13 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
                     gid = 0;
                 } else if (row == 4) {
                     if (isInner) {
-                        gid = (steadyGaze.y > 0.48) ? 0 : (canSculpt ? 22 : gid); // ''' upper arch center
+                        if (canSculpt) gid = 22; // ''' upper arch center (always solid, zero vertical pop)
                     } else if (canSculpt) {
                         gid = 13; // '"' upper-corner sclera bevel
                     }
                 } else if (row == 6) {
                     if (isInner) {
-                        gid = (steadyGaze.y < -0.48) ? 0 : (canSculpt ? 26 : gid); // '_' lower sclera curve
+                        if (canSculpt) gid = 26; // '_' lower sclera curve (always closed, zero gap)
                     } else if (canSculpt) {
                         gid = isOuterL ? 19 : 20; // 'b' / 'd' authentic eyes.cow lower-corner bevels
                     }
