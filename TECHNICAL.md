@@ -1,6 +1,6 @@
 # Technical Architecture
 
-All seven shaders in [`shaders/`](shaders/) are self-contained, zero-dependency GLSL fragment shaders targeting Ghostty's Shadertoy-style custom shader interface (Metal on macOS via SPIR-V cross-compilation, OpenGL on Linux).
+All eight shaders in [`shaders/`](shaders/) are self-contained, zero-dependency GLSL fragment shaders targeting Ghostty's Shadertoy-style custom shader interface (Metal on macOS via SPIR-V cross-compilation, OpenGL on Linux).
 
 ---
 
@@ -54,7 +54,7 @@ Both eyeballs share this unified vector so binocular alignment stays strictly pa
 
 ## Geometry, Shading & Corneal Parallax
 
-- **Procedural SDFs**: Eye sockets, variable-width 90s brush-ink contours, flared brow hooks, and under-eye creases are built analytically from exact quadratic Bézier distance queries (`udBezierT`) combined with polynomial smooth min/max (`smin` / `smax`).
+- **Procedural SDFs**: Eye sockets, variable-width 90s brush-ink contours, flared brow hooks, and under-eye creases are built analytically from exact quadratic Bézier distance queries (`udBezierT`) combined with polynomial smooth min/max (`smin` / `smax`). For `cowsay-eyes-ascii.glsl`, the canonical `48×9` `eyes.cow` character matrix is packed into `72` 32-bit integers (`6 × 5-bit` glyphs per `uint`) and rasterized with 26 analytical vector SDF monospace glyphs for infinite Retina sharpness, sculpted symmetric sclera openings, selectable minimalist ASCII pupils, and subtle dark-mode CRT phosphor glow.
 - **3D Spherical Sclera & Gaze Foreshortening**: Inside each socket, a dome normal (`nSclera`) shaded from an upper-left key light combines with rim ambient occlusion (`rimAO`) and an upper-lid cast shadow band. Gaze is mapped onto a curved eyeball via `gSph = gaze * inversesqrt(1.0 + 0.35 * dot(gaze, gaze)) * 1.16`, and iris coordinates are foreshortened along the gaze axis (`squash = 1.0 / (1.0 - 0.15 * gMag * gMag)`) so irises turn elliptically in 3D near socket rims.
 - **Iris, Pupil & Corneal Parallax**: Layered radial iris streaks, darkened limbal ring, jet-black pupil (dilating subtly on direct eye contact), and dual specular catchlights shifted by corneal depth parallax (`relCornea = rel + gSph * 0.032`).
 

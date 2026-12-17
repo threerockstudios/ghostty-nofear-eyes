@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="previews/hero.png" alt="cowsay-eyes-red" width="760">
+<img src="previews/hero.png" alt="cowsay-eyes-red" width="680">
 
 # ghostty-nofear-eyes
 
@@ -13,7 +13,7 @@ Animated cursor-tracking eye shaders for [Ghostty 1.3+](https://ghostty.org/), i
 https://github.com/user-attachments/assets/adc85d77-8613-4732-ae28-1ccc3c94fae6
 
 <p align="center">
-  <sub>Try all 7 eyes live in your browser at <a href="https://www.threerockstudios.com/nofear">threerockstudios.com/nofear</a>.</sub>
+  <sub>Try all 8 eyes live in your browser at <a href="https://www.threerockstudios.com/nofear">threerockstudios.com/nofear</a>.</sub>
 </p>
 
 ## Contents
@@ -70,6 +70,12 @@ https://github.com/user-attachments/assets/adc85d77-8613-4732-ae28-1ccc3c94fae6
 
 ![nofear-cocked](previews/nofear-cocked.gif)
 
+### 8. [`cowsay-eyes-ascii`](shaders/cowsay-eyes-ascii.glsl) · [static png](previews/cowsay-eyes-ascii.png)
+
+> Classic `cowsay -f eyes` 48×9 ASCII art with analytical Retina monospace glyphs in CRT phosphor green.
+
+![cowsay-eyes-ascii](previews/cowsay-eyes-ascii.gif)
+
 ## Quick Install
 
 ### macOS App
@@ -110,6 +116,7 @@ custom-shader = shaders/cowsay-eyes-red.glsl
 # custom-shader = shaders/nofear-perspective.glsl
 # custom-shader = shaders/nofear-perspective-right.glsl
 # custom-shader = shaders/nofear-cocked.glsl
+# custom-shader = shaders/cowsay-eyes-ascii.glsl
 custom-shader-animation = true
 ```
 
