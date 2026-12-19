@@ -496,7 +496,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec2 headGaze   = mix(activeHeadGaze, idleHead, idleHeadBlend);
 
     float breath = sin(1.38 * iTime);
-    vec2 faceShift = headGaze * vec2(0.026, 0.018);
+    vec2 faceShift = headGaze * vec2(0.032, 0.068);
     vec2 p = pRaw - faceShift;
 
     // 2. Organic variable-interval blinking with subtle L/R lag and jump synergy.
@@ -544,19 +544,19 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     // pupil glides continuously with subtle micro-drift inside the sculpted opening.
     vec2 lSteadyG = vec2(
         clamp(11.50 + steadyGaze.x * 1.65, 9.75, 12.85),
-        clamp(5.58 - steadyGaze.y * 0.28 + steadyGaze.x * 0.04, 5.30, 5.86)
+        clamp(5.54 - steadyGaze.y * 0.64 + steadyGaze.x * 0.04, 4.86, 6.08)
     );
     vec2 rSteadyG = vec2(
         clamp(36.00 + steadyGaze.x * 2.40, 33.65, 38.35),
-        clamp(5.56 - steadyGaze.y * 0.30 - steadyGaze.x * 0.05, 5.26, 5.86)
+        clamp(5.53 - steadyGaze.y * 0.65 - steadyGaze.x * 0.05, 4.88, 6.06)
     );
     vec2 lCenterG = vec2(
         clamp(lSteadyG.x + drift.x * 1.50, 9.75, 12.85),
-        clamp(lSteadyG.y - drift.y * 0.45, 5.30, 5.86)
+        clamp(lSteadyG.y - drift.y * 0.45, 4.84, 6.10)
     );
     vec2 rCenterG = vec2(
         clamp(rSteadyG.x + drift.x * 2.20, 33.65, 38.35),
-        clamp(rSteadyG.y - drift.y * 0.50, 5.26, 5.86)
+        clamp(rSteadyG.y - drift.y * 0.50, 4.86, 6.08)
     );
 
     // Deterministic column-locked symmetric opening anchors:
@@ -572,7 +572,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
         bool inLeftSclera = (col >= 6 && col <= 17 && row >= 3 && row <= 7 && baseGid != 0 && !browCell);
         bool inRightSclera = (col >= 22 && col <= 47 && row >= 2 && row <= 7 && baseGid != 0 && !browCell);
 
-        vec2 browOffset = browCell ? vec2(0.0, headGaze.y * 0.10) : vec2(0.0);
+        vec2 browOffset = browCell ? vec2(0.0, headGaze.y * 0.24) : vec2(0.0);
         vec2 q = vec2(fract(gxF) - 0.5, (0.5 - fract(gyF)) * cellAspect) - browOffset;
 
         int gid = baseGid;
@@ -614,6 +614,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
                 if (row == 5) {
                     gid = 0;
                 } else if (row == 4) {
+                    q.y -= steadyGaze.y * 0.14;
                     if (isInner) {
                         if (canSculpt) gid = 22; // ''' upper arch center (always solid, zero vertical pop)
                     } else if (canSculpt) {
@@ -621,6 +622,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
                     }
                 } else if (row == 6) {
                     if (isInner) {
+                        q.y -= steadyGaze.y * 0.10;
                         if (canSculpt) gid = 26; // '_' lower sclera curve (always closed, zero gap)
                     } else if (canSculpt) {
                         gid = isOuterL ? 19 : 20; // 'b' / 'd' authentic eyes.cow lower-corner bevels

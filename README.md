@@ -1,6 +1,6 @@
 <div align="center">
 
-# ghostty-nofear-eyes
+# nofear
 
 Cursor-tracking eye shaders for [Ghostty 1.3+](https://ghostty.org/), inspired by `cowsay -f eyes` and 90s NO FEAR decals.<br>
 Follows your cursor smoothly, blinks naturally, and adapts to dark and light themes.
@@ -95,9 +95,9 @@ All 8 shaders are self-contained, zero-dependency GLSL files that render cleanly
 Copy the shaders to your Ghostty config directory:
 
 ```bash
-git clone https://github.com/threerockstudios/ghostty-nofear-eyes.git
+git clone https://github.com/threerockstudios/nofear.git
 mkdir -p ~/.config/ghostty/shaders
-cp ghostty-nofear-eyes/shaders/*.glsl ~/.config/ghostty/shaders/
+cp nofear/shaders/*.glsl ~/.config/ghostty/shaders/
 ```
 
 Enable one in `~/.config/ghostty/config`:
