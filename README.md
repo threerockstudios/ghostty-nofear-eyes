@@ -1,15 +1,19 @@
 <div align="center">
 
-<img src="previews/hero.png" alt="NoFear cursor-tracking eyes for Ghostty" width="560">
-
 # ghostty-nofear-eyes
 
 Cursor-tracking eye shaders for [Ghostty 1.3+](https://ghostty.org/), inspired by `cowsay -f eyes` and 90s NO FEAR decals.<br>
 Follows your cursor smoothly, blinks naturally, and adapts to dark and light themes.
 
-<sub><a href="https://www.threerockstudios.com/nofear">Try all 8 styles live in your browser → threerockstudios.com/nofear</a></sub>
-
 </div>
+
+https://github.com/user-attachments/assets/adc85d77-8613-4732-ae28-1ccc3c94fae6
+
+<p align="center">
+  <strong><a href="https://www.threerockstudios.com/nofear">Try all 8 styles live in your browser → threerockstudios.com/nofear</a></strong>
+  <br>
+  <sub><a href="#nofear-for-macos">macOS App</a> · <a href="#shaders">All 8 Shaders</a> · <a href="#manual-install-linux--cli">Manual Install</a></sub>
+</p>
 
 ## NoFear for macOS
 
@@ -38,10 +42,6 @@ The easiest way to use these shaders on macOS is **NoFear** — a free, native m
 - **Instant 1-click switching** across all 8 eye styles with safe automatic config backup.
 - **Live customization** for iris & brow colors, ASCII pupil style (`None` / `*` / `·` / `█`), intensity, size, opacity, and blink cadence (`Off` / `Rare` / `Normal`).
 - **Separate Dark & Light presets** compiled into a single adaptive Ghostty shader that follows your terminal theme automatically.
-
-## In Action
-
-https://github.com/user-attachments/assets/adc85d77-8613-4732-ae28-1ccc3c94fae6
 
 ## Shaders
 
