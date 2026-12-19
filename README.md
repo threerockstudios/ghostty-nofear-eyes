@@ -7,7 +7,7 @@ Follows your cursor smoothly, blinks naturally, and adapts to dark and light the
 
 </div>
 
-https://github.com/user-attachments/assets/10d3ce76-f977-4118-aa50-6ed09c94300d
+https://github.com/user-attachments/assets/5ed99e67-1bda-4457-bf8f-dc679f145938
 
 <p align="center">
   <strong><a href="https://www.threerockstudios.com/nofear">Try all 8 styles live in your browser → threerockstudios.com/nofear</a></strong>
